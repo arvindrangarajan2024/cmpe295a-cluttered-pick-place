@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+
+# Generated heavy binary datasets (regenerate with generate_dataset.py)
+dataset_sample/depth/
+dataset_sample/seg/
+dataset_sample/rgb/
+dataset_sample/annotations.jsonl
+dataset_sample/chrome_check.png
+dataset_sample/*.png
+dataset_*/
+
+# Local temp / logs
+*.log
+tmp/

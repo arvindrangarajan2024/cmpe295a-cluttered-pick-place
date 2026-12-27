@@ -1,0 +1,424 @@
+<mujoco model="cluttered_L2_ep0">
+  <compiler angle="radian"/>
+
+  <option impratio="10" integrator="implicitfast" cone="elliptic" fricmix="geometric" solmix="series"/>
+
+  <size nkey="1"/>
+
+  <visual>
+    <global azimuth="132" elevation="-25" offwidth="1280" offheight="720"/>
+    <headlight ambient="0.26 0.26 0.28" diffuse="0.24 0.24 0.24" specular="0.16 0.16 0.16"/>
+    <map znear="0.02"/>
+  </visual>
+
+  <default>
+    <joint armature="0.02" damping="0.8"/>
+    <geom condim="4" friction="0.95 0.015 0.001" solref="0.005"/>
+    <default class="visual_only">
+      <geom contype="0" conaffinity="0" group="1" mass="0"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="skybox" colorspace="auto" builtin="gradient" rgb1="0.9 0.92 0.95" rgb2="0.74 0.78 0.84" width="512" height="3072"/>
+    <texture type="2d" colorspace="auto" name="table_tex" builtin="checker" rgb1="0.82 0.8 0.77" rgb2="0.76 0.74 0.71" width="256" height="256"/>
+    <texture type="2d" colorspace="auto" name="floor_tex" builtin="checker" mark="edge" rgb1="0.8 0.8 0.82" rgb2="0.74 0.75 0.77" markrgb="0.68 0.69 0.71" width="512" height="512"/>
+    <texture type="2d" colorspace="auto" name="backsplash_tex" builtin="checker" mark="edge" rgb1="0.95 0.93 0.89" rgb2="0.92 0.9 0.86" markrgb="0.8 0.78 0.73" width="256" height="256"/>
+    <material name="table_mat" texture="table_tex" texrepeat="10 7" specular="0.22" shininess="0.35"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="4 4" texuniform="true" reflectance="0.05"/>
+    <material name="arm_white" specular="0.4" rgba="0.93 0.93 0.92 1"/>
+    <material name="joint_dark" specular="0.52" shininess="0.62" rgba="0.18 0.2 0.23 1"/>
+    <material name="accent_blue" specular="0.4" rgba="0.17 0.46 0.76 1"/>
+    <material name="rubber_pad" specular="0.08" shininess="0.1" rgba="0.1 0.11 0.12 1"/>
+    <material name="tin_metal" specular="0.7" shininess="0.8" rgba="0.78 0.8 0.82 1"/>
+    <material name="stainless" specular="0.78" shininess="0.85" rgba="0.72 0.74 0.77 1"/>
+    <material name="cream_label" specular="0.12" shininess="0.16" rgba="0.96 0.94 0.88 1"/>
+    <material name="espresso" specular="0.3" shininess="0.4" rgba="0.18 0.11 0.07 1"/>
+    <material name="occluder_mat" specular="0.12" shininess="0.16" rgba="0.44 0.4 0.36 1"/>
+    <material name="cabinet_sage" specular="0.14" shininess="0.22" rgba="0.27 0.36 0.33 1"/>
+    <material name="cabinet_panel" specular="0.1" shininess="0.18" rgba="0.23 0.31 0.28 1"/>
+    <material name="kickplate_dark" specular="0.1" shininess="0.14" rgba="0.14 0.16 0.16 1"/>
+    <material name="brushed_brass" specular="0.68" shininess="0.78" rgba="0.76 0.62 0.34 1"/>
+    <material name="wall_plaster" specular="0.05" shininess="0.08" rgba="0.89 0.86 0.81 1"/>
+    <material name="trim_white" specular="0.14" shininess="0.2" rgba="0.93 0.91 0.88 1"/>
+    <material name="oak_wood" specular="0.16" shininess="0.22" rgba="0.68 0.5 0.33 1"/>
+    <material name="oven_glass" specular="0.85" shininess="0.92" rgba="0.09 0.1 0.12 1"/>
+    <material name="terracotta" specular="0.12" shininess="0.16" rgba="0.74 0.4 0.28 1"/>
+    <material name="herb_green" specular="0.14" shininess="0.2" rgba="0.26 0.54 0.28 1"/>
+    <material name="towel_linen" specular="0.05" shininess="0.08" rgba="0.85 0.81 0.74 1"/>
+    <material name="towel_stripe" specular="0.05" shininess="0.08" rgba="0.3 0.44 0.48 1"/>
+    <material name="art_canvas" specular="0.05" shininess="0.08" rgba="0.86 0.82 0.75 1"/>
+    <material name="art_accent" specular="0.05" shininess="0.08" rgba="0.66 0.38 0.28 1"/>
+    <material name="art_sage" specular="0.05" shininess="0.08" rgba="0.34 0.46 0.42 1"/>
+    <material name="ceiling_mat" specular="0.04" shininess="0.06" rgba="0.92 0.9 0.87 1"/>
+    <material name="lamp_glow" specular="0.2" shininess="0.2" rgba="1 0.93 0.78 1"/>
+    <material name="window_sky" emission="0.45" specular="0.05" shininess="0.05" rgba="0.86 0.93 1 1"/>
+    <material name="subway_tile" texture="backsplash_tex" texrepeat="18 6" specular="0.3" shininess="0.45"/>
+    <material name="mat_white_bowl" specular="0.25" shininess="0.35" rgba="0.94 0.93 0.9 1"/>
+    <material name="mat_red_mug" specular="0.28" shininess="0.4" rgba="0.86 0.16 0.15 1"/>
+    <material name="mat_dist_0_dark_red_mug" specular="0.28" shininess="0.4" rgba="0.58 0.1 0.12 1"/>
+    <material name="mat_dist_1_amber_jar" specular="0.28" shininess="0.4" rgba="0.64 0.42 0.2 1"/>
+    <material name="mat_dist_2_yellow_can" specular="0.28" shininess="0.4" rgba="0.94 0.75 0.17 1"/>
+    <material name="mat_dist_3_green_mug" specular="0.28" shininess="0.4" rgba="0.2 0.62 0.34 1"/>
+    <material name="mat_milk_carton" specular="0.18" shininess="0.25" rgba="0.92 0.94 0.97 1"/>
+    <material name="mat_espresso_cup" specular="0.18" shininess="0.25" rgba="0.95 0.91 0.84 1"/>
+    <material name="mat_cooking_pot" specular="0.45" shininess="0.55" rgba="0.2 0.38 0.62 1"/>
+    <material name="mat_pepper_shaker" specular="0.18" shininess="0.25" rgba="0.28 0.24 0.2 1"/>
+    <material name="mat_electric_kettle" specular="0.45" shininess="0.55" rgba="0.76 0.78 0.81 1"/>
+    <material name="mat_dish_soap" specular="0.45" shininess="0.55" rgba="0.24 0.6 0.56 1"/>
+    <material name="mat_yellow_sponge" specular="0.18" shininess="0.25" rgba="0.96 0.82 0.16 1"/>
+    <material name="mat_spice_jar_red" specular="0.18" shininess="0.25" rgba="0.78 0.26 0.22 1"/>
+    <material name="mat_spice_jar_green" specular="0.18" shininess="0.25" rgba="0.28 0.56 0.34 1"/>
+    <material name="mat_spice_jar_gold" specular="0.18" shininess="0.25" rgba="0.86 0.68 0.24 1"/>
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" material="floor_mat"/>
+    <camera name="rgbd_cam" quat="0.832432 0.456386 0.151086 0.275576" pos="0.72 -0.78 1.44" fovy="44"/>
+    <light name="key_light" pos="0.9 -1 2.6" dir="-0.307434 0.341593 -0.888143" diffuse="0.56 0.54 0.52" specular="0.28 0.28 0.28" type="directional"/>
+    <light name="fill_light" castshadow="false" pos="-1.3 1.1 2.1" dir="0.480822 -0.40685 -0.776713" diffuse="0.24 0.27 0.32" specular="0.1 0.1 0.1" type="directional"/>
+    <light name="window_bounce" castshadow="false" pos="-1.8 -0.4 2.1" dir="0.892269 0.367405 -0.262432" diffuse="0.24 0.26 0.3" specular="0.06 0.06 0.06" type="directional"/>
+    <body name="table">
+      <geom name="tabletop" size="0.68 0.46 0.0225" pos="0 0 0.7575" type="box" material="table_mat"/>
+      <geom name="island_cabinet" size="0.65 0.42 0.3225" pos="0 0.02 0.4125" type="box" material="cabinet_sage"/>
+      <geom name="island_kickplate" size="0.64 0.38 0.045" pos="0 0.05 0.045" type="box" material="kickplate_dark"/>
+      <geom name="island_drawer_-0.41" class="visual_only" size="0.19 0.008 0.068" pos="-0.41 -0.445 0.64" type="box" material="cabinet_panel"/>
+      <geom name="island_pull_-0.41" class="visual_only" size="0.007 0.056" pos="-0.41 -0.465 0.64" quat="0.707107 0 0.707107 0" type="cylinder" material="brushed_brass"/>
+      <geom name="island_door_-0.41" class="visual_only" size="0.19 0.008 0.24" pos="-0.41 -0.445 0.35" type="box" material="cabinet_panel"/>
+      <geom name="island_knob_-0.41" class="visual_only" size="0.01" pos="-0.28 -0.463 0.5" material="brushed_brass"/>
+      <geom name="island_drawer_0.00" class="visual_only" size="0.19 0.008 0.068" pos="0 -0.445 0.64" type="box" material="cabinet_panel"/>
+      <geom name="island_pull_0.00" class="visual_only" size="0.007 0.056" pos="0 -0.465 0.64" quat="0.707107 0 0.707107 0" type="cylinder" material="brushed_brass"/>
+      <geom name="island_door_0.00" class="visual_only" size="0.19 0.008 0.24" pos="0 -0.445 0.35" type="box" material="cabinet_panel"/>
+      <geom name="island_knob_0.00" class="visual_only" size="0.01" pos="0.13 -0.463 0.5" material="brushed_brass"/>
+      <geom name="island_drawer_0.41" class="visual_only" size="0.19 0.008 0.068" pos="0.41 -0.445 0.64" type="box" material="cabinet_panel"/>
+      <geom name="island_pull_0.41" class="visual_only" size="0.007 0.056" pos="0.41 -0.465 0.64" quat="0.707107 0 0.707107 0" type="cylinder" material="brushed_brass"/>
+      <geom name="island_door_0.41" class="visual_only" size="0.19 0.008 0.24" pos="0.41 -0.445 0.35" type="box" material="cabinet_panel"/>
+      <geom name="island_knob_0.41" class="visual_only" size="0.01" pos="0.28 -0.463 0.5" material="brushed_brass"/>
+      <geom name="island_herb_pot" class="visual_only" size="0.05 0.052" pos="-0.57 0.33 0.832" type="cylinder" material="terracotta"/>
+      <geom name="island_herb_rim" class="visual_only" size="0.055 0.009" pos="-0.57 0.33 0.878" type="cylinder" material="terracotta"/>
+      <geom name="island_herb_0.00_0.00" class="visual_only" size="0.038" pos="-0.57 0.33 0.915" material="herb_green"/>
+      <geom name="island_herb_-0.02_0.02" class="visual_only" size="0.025" pos="-0.592 0.348 0.935" material="herb_green"/>
+      <geom name="island_herb_0.02_-0.02" class="visual_only" size="0.024" pos="-0.546 0.314 0.932" material="herb_green"/>
+      <geom name="island_herb_0.01_0.02" class="visual_only" size="0.021" pos="-0.558 0.352 0.942" material="herb_green"/>
+      <geom name="island_towel" class="visual_only" size="0.085 0.1 0.005" pos="-0.56 -0.32 0.785" quat="0.996802 0 0 0.0799147" type="box" material="towel_linen"/>
+      <geom name="island_towel_stripe" class="visual_only" size="0.085 0.016 0.0005" pos="-0.56 -0.32 0.7908" quat="0.996802 0 0 0.0799147" type="box" material="towel_stripe"/>
+    </body>
+    <body name="kitchen_room">
+      <geom name="rear_wall" class="visual_only" size="2.75 0.05 1.325" pos="0 1.67 1.325" type="box" material="wall_plaster"/>
+      <geom name="rear_baseboard" class="visual_only" size="2.65 0.012 0.055" pos="0 1.612 0.055" type="box" material="trim_white"/>
+      <geom name="left_wall" class="visual_only" size="0.05 1.55 1.325" pos="-2.65 0.15 1.325" type="box" material="wall_plaster"/>
+      <geom name="left_baseboard" class="visual_only" size="0.012 1.5 0.055" pos="-2.6 0.15 0.055" type="box" material="trim_white"/>
+      <geom name="right_wall" class="visual_only" size="0.05 1.55 1.325" pos="2.65 0.15 1.325" type="box" material="wall_plaster"/>
+      <geom name="right_baseboard" class="visual_only" size="0.012 1.5 0.055" pos="2.6 0.15 0.055" type="box" material="trim_white"/>
+      <geom name="rear_kickplate" class="visual_only" size="1.82 0.26 0.045" pos="0.62 1.36 0.045" type="box" material="kickplate_dark"/>
+      <geom name="rear_lower_cab" class="visual_only" size="1.82 0.3 0.385" pos="0.62 1.32 0.475" type="box" material="cabinet_sage"/>
+      <geom name="rear_countertop" size="1.84 0.32 0.02" pos="0.62 1.305 0.88" type="box" material="table_mat"/>
+      <geom name="rear_backsplash" class="visual_only" size="1.84 0.012 0.31" pos="0.62 1.612 1.21" type="box" material="subway_tile"/>
+      <geom name="rear_door_-0.90" class="visual_only" size="0.16 0.008 0.27" pos="-0.9 1.012 0.42" type="box" material="cabinet_panel"/>
+      <geom name="rear_knob_-0.90" class="visual_only" size="0.01" pos="-0.8 0.996 0.6" material="brushed_brass"/>
+      <geom name="rear_drw_-0.90" class="visual_only" size="0.16 0.008 0.065" pos="-0.9 1.012 0.78" type="box" material="cabinet_panel"/>
+      <geom name="rear_pull_-0.90" class="visual_only" size="0.006 0.05" pos="-0.9 0.994 0.78" quat="0.707107 0 0.707107 0" type="cylinder" material="brushed_brass"/>
+      <geom name="rear_door_-0.58" class="visual_only" size="0.16 0.008 0.27" pos="-0.58 1.012 0.42" type="box" material="cabinet_panel"/>
+      <geom name="rear_knob_-0.58" class="visual_only" size="0.01" pos="-0.48 0.996 0.6" material="brushed_brass"/>
+      <geom name="rear_drw_-0.58" class="visual_only" size="0.16 0.008 0.065" pos="-0.58 1.012 0.78" type="box" material="cabinet_panel"/>
+      <geom name="rear_pull_-0.58" class="visual_only" size="0.006 0.05" pos="-0.58 0.994 0.78" quat="0.707107 0 0.707107 0" type="cylinder" material="brushed_brass"/>
+      <geom name="rear_door_0.60" class="visual_only" size="0.16 0.008 0.27" pos="0.6 1.012 0.42" type="box" material="cabinet_panel"/>
+      <geom name="rear_knob_0.60" class="visual_only" size="0.01" pos="0.7 0.996 0.6" material="brushed_brass"/>
+      <geom name="rear_drw_0.60" class="visual_only" size="0.16 0.008 0.065" pos="0.6 1.012 0.78" type="box" material="cabinet_panel"/>
+      <geom name="rear_pull_0.60" class="visual_only" size="0.006 0.05" pos="0.6 0.994 0.78" quat="0.707107 0 0.707107 0" type="cylinder" material="brushed_brass"/>
+      <geom name="rear_door_0.96" class="visual_only" size="0.16 0.008 0.27" pos="0.96 1.012 0.42" type="box" material="cabinet_panel"/>
+      <geom name="rear_knob_0.96" class="visual_only" size="0.01" pos="1.06 0.996 0.6" material="brushed_brass"/>
+      <geom name="rear_drw_0.96" class="visual_only" size="0.16 0.008 0.065" pos="0.96 1.012 0.78" type="box" material="cabinet_panel"/>
+      <geom name="rear_pull_0.96" class="visual_only" size="0.006 0.05" pos="0.96 0.994 0.78" quat="0.707107 0 0.707107 0" type="cylinder" material="brushed_brass"/>
+      <geom name="rear_door_1.32" class="visual_only" size="0.16 0.008 0.27" pos="1.32 1.012 0.42" type="box" material="cabinet_panel"/>
+      <geom name="rear_knob_1.32" class="visual_only" size="0.01" pos="1.42 0.996 0.6" material="brushed_brass"/>
+      <geom name="rear_drw_1.32" class="visual_only" size="0.16 0.008 0.065" pos="1.32 1.012 0.78" type="box" material="cabinet_panel"/>
+      <geom name="rear_pull_1.32" class="visual_only" size="0.006 0.05" pos="1.32 0.994 0.78" quat="0.707107 0 0.707107 0" type="cylinder" material="brushed_brass"/>
+      <geom name="rear_door_1.68" class="visual_only" size="0.16 0.008 0.27" pos="1.68 1.012 0.42" type="box" material="cabinet_panel"/>
+      <geom name="rear_knob_1.68" class="visual_only" size="0.01" pos="1.78 0.996 0.6" material="brushed_brass"/>
+      <geom name="rear_drw_1.68" class="visual_only" size="0.16 0.008 0.065" pos="1.68 1.012 0.78" type="box" material="cabinet_panel"/>
+      <geom name="rear_pull_1.68" class="visual_only" size="0.006 0.05" pos="1.68 0.994 0.78" quat="0.707107 0 0.707107 0" type="cylinder" material="brushed_brass"/>
+      <geom name="rear_door_2.04" class="visual_only" size="0.16 0.008 0.27" pos="2.04 1.012 0.42" type="box" material="cabinet_panel"/>
+      <geom name="rear_knob_2.04" class="visual_only" size="0.01" pos="2.14 0.996 0.6" material="brushed_brass"/>
+      <geom name="rear_drw_2.04" class="visual_only" size="0.16 0.008 0.065" pos="2.04 1.012 0.78" type="box" material="cabinet_panel"/>
+      <geom name="rear_pull_2.04" class="visual_only" size="0.006 0.05" pos="2.04 0.994 0.78" quat="0.707107 0 0.707107 0" type="cylinder" material="brushed_brass"/>
+      <geom name="upper_cab_left" class="visual_only" size="0.42 0.18 0.4" pos="-0.78 1.44 1.92" type="box" material="cabinet_sage"/>
+      <geom name="upper_trim_left" class="visual_only" size="0.44 0.195 0.022" pos="-0.78 1.43 2.34" type="box" material="cabinet_panel"/>
+      <geom name="upper_cab_right" class="visual_only" size="0.98 0.18 0.4" pos="1.42 1.44 1.92" type="box" material="cabinet_sage"/>
+      <geom name="upper_trim_right" class="visual_only" size="1 0.195 0.022" pos="1.42 1.43 2.34" type="box" material="cabinet_panel"/>
+      <geom name="upper_door_-0.98" class="visual_only" size="0.18 0.008 0.36" pos="-0.98 1.252 1.92" type="box" material="cabinet_panel"/>
+      <geom name="upper_pull_-0.98" class="visual_only" size="0.006 0.055" pos="-0.87 1.234 1.66" type="cylinder" material="brushed_brass"/>
+      <geom name="upper_door_-0.58" class="visual_only" size="0.18 0.008 0.36" pos="-0.58 1.252 1.92" type="box" material="cabinet_panel"/>
+      <geom name="upper_pull_-0.58" class="visual_only" size="0.006 0.055" pos="-0.47 1.234 1.66" type="cylinder" material="brushed_brass"/>
+      <geom name="upper_door_0.72" class="visual_only" size="0.18 0.008 0.36" pos="0.72 1.252 1.92" type="box" material="cabinet_panel"/>
+      <geom name="upper_pull_0.72" class="visual_only" size="0.006 0.055" pos="0.83 1.234 1.66" type="cylinder" material="brushed_brass"/>
+      <geom name="upper_door_1.18" class="visual_only" size="0.18 0.008 0.36" pos="1.18 1.252 1.92" type="box" material="cabinet_panel"/>
+      <geom name="upper_pull_1.18" class="visual_only" size="0.006 0.055" pos="1.29 1.234 1.66" type="cylinder" material="brushed_brass"/>
+      <geom name="upper_door_1.64" class="visual_only" size="0.18 0.008 0.36" pos="1.64 1.252 1.92" type="box" material="cabinet_panel"/>
+      <geom name="upper_pull_1.64" class="visual_only" size="0.006 0.055" pos="1.75 1.234 1.66" type="cylinder" material="brushed_brass"/>
+      <geom name="upper_door_2.10" class="visual_only" size="0.18 0.008 0.36" pos="2.1 1.252 1.92" type="box" material="cabinet_panel"/>
+      <geom name="upper_pull_2.10" class="visual_only" size="0.006 0.055" pos="2.21 1.234 1.66" type="cylinder" material="brushed_brass"/>
+      <geom name="fridge_body" class="visual_only" size="0.46 0.34 1" pos="-1.78 1.26 1" type="box" material="stainless"/>
+      <geom name="fridge_vseam" class="visual_only" size="0.006 0.004 0.66" pos="-1.78 0.916 1.32" type="box" material="joint_dark"/>
+      <geom name="fridge_hseam" class="visual_only" size="0.455 0.004 0.007" pos="-1.78 0.916 0.64" type="box" material="joint_dark"/>
+      <geom name="fridge_handle_-0.05" class="visual_only" size="0.011 0.26" pos="-1.83 0.885 1.24" type="cylinder" material="tin_metal"/>
+      <geom name="fridge_handle_0.05" class="visual_only" size="0.011 0.26" pos="-1.73 0.885 1.24" type="cylinder" material="tin_metal"/>
+      <geom name="freezer_handle" class="visual_only" size="0.011 0.26" pos="-1.78 0.885 0.54" quat="0.707107 0 0.707107 0" type="cylinder" material="tin_metal"/>
+      <geom name="oven_front" class="visual_only" size="0.36 0.015 0.36" pos="0 1.002 0.44" type="box" material="stainless"/>
+      <geom name="oven_glass" class="visual_only" size="0.27 0.005 0.22" pos="0 0.984 0.41" type="box" material="oven_glass"/>
+      <geom name="oven_handle" class="visual_only" size="0.011 0.28" pos="0 0.96 0.68" quat="0.707107 0 0.707107 0" type="cylinder" material="tin_metal"/>
+      <geom name="cooktop_plate" class="visual_only" size="0.37 0.27 0.005" pos="0 1.31 0.905" type="box" material="oven_glass"/>
+      <geom name="burner_-0.17_1.21" class="visual_only" size="0.075 0.006" pos="-0.17 1.21 0.914" type="cylinder" material="joint_dark"/>
+      <geom name="burner_-0.17_1.42" class="visual_only" size="0.075 0.006" pos="-0.17 1.42 0.914" type="cylinder" material="joint_dark"/>
+      <geom name="burner_0.17_1.21" class="visual_only" size="0.075 0.006" pos="0.17 1.21 0.914" type="cylinder" material="joint_dark"/>
+      <geom name="burner_0.17_1.42" class="visual_only" size="0.075 0.006" pos="0.17 1.42 0.914" type="cylinder" material="joint_dark"/>
+      <geom name="hood_canopy" class="visual_only" size="0.38 0.25 0.055" pos="0 1.36 1.59" type="box" material="stainless"/>
+      <geom name="hood_flue" class="visual_only" size="0.14 0.13 0.5" pos="0 1.48 2.14" type="box" material="stainless"/>
+      <geom name="sink_basin" class="visual_only" size="0.3 0.19 0.003" pos="1.32 1.31 0.903" type="box" material="joint_dark"/>
+      <geom name="sink_rim" class="visual_only" size="0.32 0.21 0.002" pos="1.32 1.31 0.902" type="box" material="stainless"/>
+      <geom name="faucet_stem" class="visual_only" size="0.012 0.13" pos="1.32 1.53 1.03" type="cylinder" material="tin_metal"/>
+      <geom name="faucet_arch" class="visual_only" size="0.011 0.0701783" pos="1.32 1.46 1.155" quat="0.731863 -0.681452 0 0" type="capsule" material="tin_metal"/>
+      <geom name="faucet_spout" class="visual_only" size="0.01 0.038" pos="1.32 1.39 1.11" type="cylinder" material="tin_metal"/>
+      <geom name="espresso_body" class="visual_only" size="0.11 0.12 0.14" pos="-0.82 1.4 1.04" type="box" material="joint_dark"/>
+      <geom name="espresso_front" class="visual_only" size="0.095 0.006 0.12" pos="-0.82 1.276 1.04" type="box" material="stainless"/>
+      <geom name="rear_oak_shelf" class="visual_only" size="0.36 0.075 0.013" pos="-0.82 1.53 1.28" type="box" material="oak_wood"/>
+      <geom name="window_sky" class="visual_only" size="0.01 0.68 0.56" pos="-2.59 0.2 1.56" type="box" material="window_sky"/>
+      <geom name="win_top" class="visual_only" size="0.025 0.72 0.03" pos="-2.575 0.2 2.13" type="box" material="trim_white"/>
+      <geom name="win_bot" class="visual_only" size="0.045 0.74 0.03" pos="-2.56 0.2 0.99" type="box" material="trim_white"/>
+      <geom name="win_l" class="visual_only" size="0.025 0.03 0.58" pos="-2.575 -0.49 1.56" type="box" material="trim_white"/>
+      <geom name="win_r" class="visual_only" size="0.025 0.03 0.58" pos="-2.575 0.89 1.56" type="box" material="trim_white"/>
+      <geom name="win_mv" class="visual_only" size="0.018 0.016 0.56" pos="-2.575 0.2 1.56" type="box" material="trim_white"/>
+      <geom name="win_mh" class="visual_only" size="0.018 0.68 0.016" pos="-2.575 0.2 1.56" type="box" material="trim_white"/>
+      <geom name="art_frame" class="visual_only" size="0.016 0.36 0.44" pos="2.59 0.35 1.58" type="box" material="oak_wood"/>
+      <geom name="art_canvas" class="visual_only" size="0.008 0.31 0.39" pos="2.578 0.35 1.58" type="box" material="art_canvas"/>
+      <geom name="art_shape1" class="visual_only" size="0.13 0.004" pos="2.572 0.28 1.66" quat="0.707107 0 0.707107 0" type="cylinder" material="art_accent"/>
+      <geom name="art_shape2" class="visual_only" size="0.004 0.14 0.16" pos="2.572 0.43 1.44" type="box" material="art_sage"/>
+      <geom name="pendant_cord_0" class="visual_only" size="0.006 0.27" pos="-0.36 0 2.38" type="cylinder" material="joint_dark"/>
+      <geom name="pendant_cap_0" class="visual_only" size="0.032 0.028" pos="-0.36 0 2.13" type="cylinder" material="brushed_brass"/>
+      <geom name="pendant_shade_0" class="visual_only" size="0.125 0.038" pos="-0.36 0 2.07" type="cylinder" material="joint_dark"/>
+      <geom name="pendant_bulb_0" class="visual_only" size="0.042" pos="-0.36 0 2.02" material="lamp_glow"/>
+      <geom name="pendant_cord_1" class="visual_only" size="0.006 0.27" pos="0.38 0 2.38" type="cylinder" material="joint_dark"/>
+      <geom name="pendant_cap_1" class="visual_only" size="0.032 0.028" pos="0.38 0 2.13" type="cylinder" material="brushed_brass"/>
+      <geom name="pendant_shade_1" class="visual_only" size="0.125 0.038" pos="0.38 0 2.07" type="cylinder" material="joint_dark"/>
+      <geom name="pendant_bulb_1" class="visual_only" size="0.042" pos="0.38 0 2.02" material="lamp_glow"/>
+    </body>
+    <body name="mobile_base">
+      <joint name="j_base_x" type="slide" range="-2.25 2.25" armature="1.2" damping="35" axis="1 0 0"/>
+      <joint name="j_base_y" type="slide" range="-1.18 0.76" armature="1.2" damping="35" axis="0 1 0"/>
+      <joint name="j_base_yaw" range="-3.1416 3.1416" armature="0.4" damping="14"/>
+      <geom name="chassis_lower" size="0.2 0.068" pos="0 0 0.095" type="cylinder" density="900" material="joint_dark"/>
+      <geom name="chassis_deck" class="visual_only" size="0.192 0.016" pos="0 0 0.178" type="cylinder" material="arm_white"/>
+      <geom name="chassis_ring" class="visual_only" size="0.202 0.009" pos="0 0 0.16" type="cylinder" material="accent_blue"/>
+      <geom name="chassis_front_lidar" class="visual_only" size="0.036 0.02" pos="0.155 0 0.212" type="cylinder" material="joint_dark"/>
+      <geom name="chassis_heading_bar" class="visual_only" size="0.008 0.06 0.014" pos="0.198 0 0.125" type="box" material="accent_blue"/>
+      <geom name="wheel_drive_l" class="visual_only" size="0.052 0.02" pos="0 0.155 0.052" quat="0.707107 0.707107 0 0" type="cylinder" material="rubber_pad"/>
+      <geom name="wheel_hub_l" class="visual_only" size="0.024 0.006" pos="0 0.171 0.052" quat="0.707107 0.707107 0 0" type="cylinder" material="tin_metal"/>
+      <geom name="wheel_drive_r" class="visual_only" size="0.052 0.02" pos="0 -0.155 0.052" quat="0.707107 0.707107 0 0" type="cylinder" material="rubber_pad"/>
+      <geom name="wheel_hub_r" class="visual_only" size="0.024 0.006" pos="0 -0.171 0.052" quat="0.707107 0.707107 0 0" type="cylinder" material="tin_metal"/>
+      <geom name="caster_f" class="visual_only" size="0.028" pos="0.145 0 0.028" material="tin_metal"/>
+      <geom name="caster_b" class="visual_only" size="0.028" pos="-0.145 0 0.028" material="tin_metal"/>
+      <geom name="pedestal_column" size="0.08 0.295" pos="0 0 0.485" type="cylinder" density="700" material="arm_white"/>
+      <geom name="pedestal_base_flange" class="visual_only" size="0.104 0.02" pos="0 0 0.21" type="cylinder" material="joint_dark"/>
+      <geom name="pedestal_stripe" class="visual_only" size="0.084 0.015" pos="0 0 0.48" type="cylinder" material="joint_dark"/>
+      <geom name="pedestal_rib_f" class="visual_only" size="0.014 0.024 0.275" pos="0.072 0 0.485" type="box" material="stainless"/>
+      <geom name="pedestal_rib_b" class="visual_only" size="0.014 0.024 0.275" pos="-0.072 0 0.485" type="box" material="stainless"/>
+      <geom name="pedestal_top_collar" class="visual_only" size="0.09 0.018" pos="0 0 0.764" type="cylinder" material="joint_dark"/>
+      <geom name="pedestal_accent_ring" class="visual_only" size="0.084 0.008" pos="0 0 0.738" type="cylinder" material="accent_blue"/>
+      <body name="robot_base" pos="0 0 0.78">
+        <joint name="j_torso_z" type="slide" range="0 0.28" armature="0.8" damping="30"/>
+        <geom name="torso_inner_mast" class="visual_only" size="0.062 0.21" pos="0 0 -0.21" type="cylinder" material="stainless"/>
+        <geom name="base_pedestal" size="0.092 0.04" pos="0 0 0.04" type="cylinder" density="1800" material="joint_dark"/>
+        <geom name="base_flange_ring" class="visual_only" size="0.1 0.012" pos="0 0 0.01" type="cylinder" material="stainless"/>
+        <geom name="base_bolt_0.00" class="visual_only" size="0.008 0.006" pos="0.088 0 0.025" type="cylinder" material="tin_metal"/>
+        <geom name="base_bolt_1.57" class="visual_only" size="0.008 0.006" pos="0 0.088 0.025" type="cylinder" material="tin_metal"/>
+        <geom name="base_bolt_3.14" class="visual_only" size="0.008 0.006" pos="-0.088 0 0.025" type="cylinder" material="tin_metal"/>
+        <geom name="base_bolt_-1.57" class="visual_only" size="0.008 0.006" pos="0 -0.088 0.025" type="cylinder" material="tin_metal"/>
+        <body name="link1" pos="0 0 0.08">
+          <joint name="j1_base" range="-2.8 2.8" armature="0.05" damping="1.8"/>
+          <geom name="turret" size="0.072 0.046" pos="0 0 0.044" type="cylinder" density="1400" material="arm_white"/>
+          <geom name="turret_collar" class="visual_only" size="0.078 0.01" pos="0 0 0.006" type="cylinder" material="accent_blue"/>
+          <geom name="shoulder_cheek_l" class="visual_only" size="0.044 0.014 0.042" pos="0 0.058 0.068" type="box" material="arm_white"/>
+          <geom name="shoulder_cap_l" class="visual_only" size="0.042 0.008" pos="0 0.074 0.09" quat="0.707107 0.707107 0 0" type="cylinder" material="stainless"/>
+          <geom name="shoulder_cheek_r" class="visual_only" size="0.044 0.014 0.042" pos="0 -0.058 0.068" type="box" material="arm_white"/>
+          <geom name="shoulder_cap_r" class="visual_only" size="0.042 0.008" pos="0 -0.074 0.09" quat="0.707107 0.707107 0 0" type="cylinder" material="stainless"/>
+          <geom name="shoulder_drum" size="0.054 0.074" pos="0 0 0.09" quat="0.707107 0.707107 0 0" type="cylinder" density="1200" material="joint_dark"/>
+          <body name="link2" pos="0 0 0.09">
+            <joint name="j2_shoulder" range="-1.9 1.9" armature="0.06" damping="2.2" axis="0 1 0"/>
+            <geom name="upper_arm" size="0.044 0.23" pos="0 0 0.23" quat="0 1 0 0" type="capsule" density="1100" material="arm_white"/>
+            <geom name="upper_spine" class="visual_only" size="0.028 0.045 0.1564" pos="0 0 0.23" type="box" material="arm_white"/>
+            <geom name="upper_cable" class="visual_only" size="0.01 0.180011" pos="-0.044 0 0.23" quat="0.0055553 0 -0.999985 0" type="capsule" material="joint_dark"/>
+            <geom name="upper_ring_lo" class="visual_only" size="0.052 0.012" pos="0 0 0.1104" type="cylinder" material="accent_blue"/>
+            <geom name="upper_ring_hi" class="visual_only" size="0.051 0.01" pos="0 0 0.3588" type="cylinder" material="joint_dark"/>
+            <geom name="elbow_drum" size="0.046 0.066" pos="0 0 0.46" quat="0.707107 0.707107 0 0" type="cylinder" density="1100" material="joint_dark"/>
+            <geom name="elbow_cap_l" class="visual_only" size="0.036 0.008" pos="0 0.068 0.46" quat="0.707107 0.707107 0 0" type="cylinder" material="stainless"/>
+            <geom name="elbow_cap_r" class="visual_only" size="0.036 0.008" pos="0 -0.068 0.46" quat="0.707107 0.707107 0 0" type="cylinder" material="stainless"/>
+            <body name="link3" pos="0 0 0.46">
+              <joint name="j3_elbow" range="-2.8 2.8" armature="0.04" damping="1.8" axis="0 1 0"/>
+              <geom name="forearm" size="0.036 0.21" pos="0 0 0.21" quat="0 1 0 0" type="capsule" density="950" material="arm_white"/>
+              <geom name="forearm_rib" class="visual_only" size="0.025 0.039 0.1428" pos="0 0 0.2016" type="box" material="arm_white"/>
+              <geom name="forearm_cable" class="visual_only" size="0.009 0.160012" pos="-0.034 0 0.21" quat="0.00624963 0 -0.99998 0" type="capsule" material="joint_dark"/>
+              <geom name="forearm_ring" class="visual_only" size="0.04 0.011" pos="0 0 0.21" type="cylinder" material="accent_blue"/>
+              <geom name="wrist_drum" size="0.036 0.052" pos="0 0 0.42" quat="0.707107 0.707107 0 0" type="cylinder" density="900" material="joint_dark"/>
+              <geom name="wrist_cap_l" class="visual_only" size="0.028 0.007" pos="0 0.054 0.42" quat="0.707107 0.707107 0 0" type="cylinder" material="stainless"/>
+              <geom name="wrist_cap_r" class="visual_only" size="0.028 0.007" pos="0 -0.054 0.42" quat="0.707107 0.707107 0 0" type="cylinder" material="stainless"/>
+              <body name="link4" pos="0 0 0.42">
+                <joint name="j4_wrist_pitch" range="-2.8 2.8" damping="1" axis="0 1 0"/>
+                <geom name="wrist_knuckle" class="visual_only" size="0.036" material="joint_dark"/>
+                <geom name="wrist_body" size="0.033 0.0335" pos="0 0 0.0315" type="cylinder" density="900" material="arm_white"/>
+                <geom name="wrist_flange" class="visual_only" size="0.036 0.008" pos="0 0 0.055" type="cylinder" material="stainless"/>
+                <body name="panda_hand" pos="0 0 0.055">
+                  <joint name="j5_wrist_roll" range="-3.14 3.14" armature="0.01" damping="0.6"/>
+                  <geom name="palm_collar" size="0.034 0.012" pos="0 0 0.01" type="cylinder" density="800" material="accent_blue"/>
+                  <geom name="palm_bar" size="0.026 0.064 0.014" pos="0 0 0.023" type="box" density="850" material="joint_dark"/>
+                  <geom name="palm_rail" class="visual_only" size="0.018 0.06 0.004" pos="0 0 0.036" type="box" material="stainless"/>
+                  <geom name="wrist_cam_pod" class="visual_only" size="0.012 0.02 0.01" pos="0.036 0 0.02" type="box" material="joint_dark"/>
+                  <site name="ee_site" size="0.008" pos="0 0 0.093" group="2" rgba="0.17 0.46 0.76 0.5"/>
+                  <camera name="wrist_cam" quat="0.1 0.7 0.7 0.1" pos="0.046 0 0.018" fovy="58"/>
+                  <body name="finger_l" pos="0 0 0.035">
+                    <joint name="j_finger_l" type="slide" range="0.002 0.054" armature="0.005" damping="1.4" axis="0 1 0"/>
+                    <geom name="finger_l_carriage" class="visual_only" size="0.02 0.012 0.01" pos="0 0.012 0.004" type="box" material="joint_dark"/>
+                    <geom name="finger_l_blade" size="0.017 0.007 0.02784" pos="0 0.013 0.02784" type="box" density="900" material="arm_white"/>
+                    <geom name="finger_l_pad" size="0.017 0.006 0.016" pos="0 0.006 0.058" type="box" friction="2.2 0.08 0.002" solref="0.004" density="1100" material="rubber_pad"/>
+                  </body>
+                  <body name="finger_r" pos="0 0 0.035">
+                    <joint name="j_finger_r" type="slide" range="0.002 0.054" armature="0.005" damping="1.4" axis="0 -1 0"/>
+                    <geom name="finger_r_carriage" class="visual_only" size="0.02 0.012 0.01" pos="0 -0.012 0.004" type="box" material="joint_dark"/>
+                    <geom name="finger_r_blade" size="0.017 0.007 0.02784" pos="0 -0.013 0.02784" type="box" density="900" material="arm_white"/>
+                    <geom name="finger_r_pad" size="0.017 0.006 0.016" pos="0 -0.006 0.058" type="box" friction="2.2 0.08 0.002" solref="0.004" density="1100" material="rubber_pad"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="white_bowl" pos="0.200389 -0.161368 0.78">
+      <geom name="white_bowl_base" size="0.082 0.022" pos="0 0 0.022" type="cylinder" material="mat_white_bowl"/>
+      <geom name="white_bowl_inner" class="visual_only" size="0.0656 0.001" pos="0 0 0.0445" type="cylinder" rgba="0.6768 0.6696 0.648 1"/>
+    </body>
+    <body name="red_mug" pos="0.127792 0.100399 0.816" quat="0.995061 0 0 -0.0992638">
+      <joint name="red_mug_free" type="free" armature="0" damping="0"/>
+      <geom name="red_mug_col" size="0.029 0.036" type="cylinder" friction="1.7 0.05" solref="0.004" density="760" material="mat_red_mug"/>
+      <geom name="red_mug_coffee" class="visual_only" size="0.0232 0.001" pos="0 0 0.0356" type="cylinder" material="espresso"/>
+      <geom name="red_mug_h1" class="visual_only" size="0.0048 0.00984102" pos="0.034325 0 0.0144" quat="0.76906 0 -0.639176 0" type="capsule" material="mat_red_mug"/>
+      <geom name="red_mug_h2" class="visual_only" size="0.0048 0.0126" pos="0.044 0 0" type="capsule" material="mat_red_mug"/>
+      <geom name="red_mug_h3" class="visual_only" size="0.0048 0.00984102" pos="0.034325 0 -0.0144" quat="0.76906 0 0.639176 0" type="capsule" material="mat_red_mug"/>
+    </body>
+    <body name="dist_0_dark_red_mug" pos="0.0248356 -0.0469511 0.816" quat="0.980233 0 0 -0.197848">
+      <joint name="dist_0_dark_red_mug_free" type="free" armature="0" damping="0"/>
+      <geom name="dist_0_dark_red_mug_col" size="0.029 0.036" type="cylinder" friction="1.7 0.05" solref="0.004" density="760" material="mat_dist_0_dark_red_mug"/>
+      <geom name="dist_0_dark_red_mug_coffee" class="visual_only" size="0.0232 0.001" pos="0 0 0.0356" type="cylinder" material="espresso"/>
+      <geom name="dist_0_dark_red_mug_h1" class="visual_only" size="0.0048 0.00984102" pos="0.034325 0 0.0144" quat="0.76906 0 -0.639176 0" type="capsule" material="mat_dist_0_dark_red_mug"/>
+      <geom name="dist_0_dark_red_mug_h2" class="visual_only" size="0.0048 0.0126" pos="0.044 0 0" type="capsule" material="mat_dist_0_dark_red_mug"/>
+      <geom name="dist_0_dark_red_mug_h3" class="visual_only" size="0.0048 0.00984102" pos="0.034325 0 -0.0144" quat="0.76906 0 0.639176 0" type="capsule" material="mat_dist_0_dark_red_mug"/>
+    </body>
+    <body name="dist_1_amber_jar" pos="0.279912 0.0438897 0.813" quat="0.985443 0 0 -0.170004">
+      <joint name="dist_1_amber_jar_free" type="free" armature="0" damping="0"/>
+      <geom name="dist_1_amber_jar_col" size="0.024 0.033" type="cylinder" friction="1.7 0.05" solref="0.004" density="700" material="mat_dist_1_amber_jar"/>
+      <geom name="dist_1_amber_jar_lid" class="visual_only" size="0.0254 0.0062" pos="0 0 0.0278" type="cylinder" material="tin_metal"/>
+      <geom name="dist_1_amber_jar_label" class="visual_only" size="0.0249 0.01188" type="cylinder" material="cream_label"/>
+    </body>
+    <body name="dist_2_yellow_can" pos="0.162323 0.26104 0.818" quat="0.999332 0 0 0.0365366">
+      <joint name="dist_2_yellow_can_free" type="free" armature="0" damping="0"/>
+      <geom name="dist_2_yellow_can_col" size="0.027 0.038" type="cylinder" friction="1.7 0.05" solref="0.004" density="800" material="mat_dist_2_yellow_can"/>
+      <geom name="dist_2_yellow_can_label" class="visual_only" size="0.0279 0.01368" pos="0 0 -0.0114" type="cylinder" material="cream_label"/>
+      <geom name="dist_2_yellow_can_rim_top" class="visual_only" size="0.0282 0.0032" pos="0 0 0.0358" type="cylinder" material="tin_metal"/>
+      <geom name="dist_2_yellow_can_rim_bot" class="visual_only" size="0.0282 0.0032" pos="0 0 -0.0358" type="cylinder" material="tin_metal"/>
+    </body>
+    <body name="dist_3_green_mug" pos="-0.0174054 0.124758 0.816" quat="0.978847 0 0 -0.204596">
+      <joint name="dist_3_green_mug_free" type="free" armature="0" damping="0"/>
+      <geom name="dist_3_green_mug_col" size="0.029 0.036" type="cylinder" friction="1.7 0.05" solref="0.004" density="760" material="mat_dist_3_green_mug"/>
+      <geom name="dist_3_green_mug_coffee" class="visual_only" size="0.0232 0.001" pos="0 0 0.0356" type="cylinder" material="espresso"/>
+      <geom name="dist_3_green_mug_h1" class="visual_only" size="0.0048 0.00984102" pos="0.034325 0 0.0144" quat="0.76906 0 -0.639176 0" type="capsule" material="mat_dist_3_green_mug"/>
+      <geom name="dist_3_green_mug_h2" class="visual_only" size="0.0048 0.0126" pos="0.044 0 0" type="capsule" material="mat_dist_3_green_mug"/>
+      <geom name="dist_3_green_mug_h3" class="visual_only" size="0.0048 0.00984102" pos="0.034325 0 -0.0144" quat="0.76906 0 0.639176 0" type="capsule" material="mat_dist_3_green_mug"/>
+    </body>
+    <body name="occluder_0" pos="0.238139 -0.0242308 0.8275">
+      <joint name="occluder_0_free" type="free" armature="0" damping="0"/>
+      <geom name="occluder_0_geom" size="0.021 0.016 0.0475" type="box" friction="1.1 0.02" density="500" material="occluder_mat"/>
+      <geom name="occluder_0_stripe" class="visual_only" size="0.0216 0.0166 0.0114" pos="0 0 0.01425" type="box" material="cream_label"/>
+    </body>
+    <body name="milk_carton" pos="-1.06 1.24 0.949">
+      <joint name="milk_carton_free" type="free" armature="0" damping="0"/>
+      <geom name="milk_carton_col" size="0.029 0.029 0.049" type="box" friction="1.6 0.05" solref="0.004" density="560" material="mat_milk_carton"/>
+      <geom name="milk_carton_band" class="visual_only" size="0.0299 0.0299 0.0147" pos="0 0 0.00735" type="box" material="accent_blue"/>
+      <geom name="milk_carton_cap" class="visual_only" size="0.011 0.005" pos="0 0 0.054" type="cylinder" material="accent_blue"/>
+    </body>
+    <body name="espresso_cup" pos="-0.56 1.23 0.928">
+      <joint name="espresso_cup_free" type="free" armature="0" damping="0"/>
+      <geom name="espresso_cup_col" size="0.026 0.028" type="cylinder" friction="1.7 0.05" solref="0.004" density="720" material="mat_espresso_cup"/>
+      <geom name="espresso_cup_coffee" class="visual_only" size="0.02028 0.001" pos="0 0 0.0276" type="cylinder" material="espresso"/>
+      <geom name="espresso_cup_handle" class="visual_only" size="0.0042 0.0098" pos="0.038 0 0" type="capsule" material="mat_espresso_cup"/>
+    </body>
+    <body name="cooking_pot" pos="-0.17 1.21 0.934">
+      <joint name="cooking_pot_free" type="free" armature="0" damping="0"/>
+      <geom name="cooking_pot_col" size="0.036 0.034" type="cylinder" friction="1.7 0.05" solref="0.004" density="680" material="mat_cooking_pot"/>
+      <geom name="cooking_pot_lid" class="visual_only" size="0.038 0.005" pos="0 0 0.03" type="cylinder" material="stainless"/>
+      <geom name="cooking_pot_knob" class="visual_only" size="0.009" pos="0 0 0.042" material="brushed_brass"/>
+    </body>
+    <body name="pepper_shaker" pos="0.48 1.23 0.936">
+      <joint name="pepper_shaker_free" type="free" armature="0" damping="0"/>
+      <geom name="pepper_shaker_col" size="0.022 0.036" type="cylinder" friction="1.7 0.05" solref="0.004" density="660" material="mat_pepper_shaker"/>
+      <geom name="pepper_shaker_lid" class="visual_only" size="0.0232 0.006" pos="0 0 0.0308" type="cylinder" material="brushed_brass"/>
+      <geom name="pepper_shaker_label" class="visual_only" size="0.0229 0.01224" type="cylinder" material="cream_label"/>
+    </body>
+    <body name="electric_kettle" pos="0.72 1.26 0.947">
+      <joint name="electric_kettle_free" type="free" armature="0" damping="0"/>
+      <geom name="electric_kettle_col" size="0.035 0.047" type="cylinder" friction="1.7 0.05" solref="0.004" density="620" material="mat_electric_kettle"/>
+      <geom name="electric_kettle_lid" class="visual_only" size="0.02975 0.006" pos="0 0 0.042" type="cylinder" material="joint_dark"/>
+      <geom name="electric_kettle_handle" class="visual_only" size="0.005 0.022325" pos="0.049 0 0.003525" type="capsule" material="joint_dark"/>
+    </body>
+    <body name="dish_soap" pos="0.98 1.26 0.946">
+      <joint name="dish_soap_free" type="free" armature="0" damping="0"/>
+      <geom name="dish_soap_col" size="0.025 0.046" type="cylinder" friction="1.7 0.05" solref="0.004" density="720" material="mat_dish_soap"/>
+      <geom name="dish_soap_neck" class="visual_only" size="0.009 0.008" pos="0 0 0.054" type="cylinder" material="trim_white"/>
+      <geom name="dish_soap_pump" class="visual_only" size="0.016 0.006 0.004" pos="0.008 0 0.064" type="box" material="trim_white"/>
+    </body>
+    <body name="yellow_sponge" pos="1.72 1.24 0.922">
+      <joint name="yellow_sponge_free" type="free" armature="0" damping="0"/>
+      <geom name="yellow_sponge_col" size="0.0325 0.026 0.022" type="box" friction="1.9 0.06" solref="0.004" density="540" material="mat_yellow_sponge"/>
+      <geom name="yellow_sponge_scrub" class="visual_only" size="0.033 0.0265 0.0045" pos="0 0 0.018" type="box" material="herb_green"/>
+    </body>
+    <body name="spice_jar_red" pos="1.96 1.24 0.934">
+      <joint name="spice_jar_red_free" type="free" armature="0" damping="0"/>
+      <geom name="spice_jar_red_col" size="0.023 0.034" type="cylinder" friction="1.7 0.05" solref="0.004" density="680" material="mat_spice_jar_red"/>
+      <geom name="spice_jar_red_lid" class="visual_only" size="0.0242 0.006" pos="0 0 0.0288" type="cylinder" material="brushed_brass"/>
+      <geom name="spice_jar_red_label" class="visual_only" size="0.0239 0.01156" type="cylinder" material="cream_label"/>
+    </body>
+    <body name="spice_jar_green" pos="2.08 1.24 0.934">
+      <joint name="spice_jar_green_free" type="free" armature="0" damping="0"/>
+      <geom name="spice_jar_green_col" size="0.023 0.034" type="cylinder" friction="1.7 0.05" solref="0.004" density="680" material="mat_spice_jar_green"/>
+      <geom name="spice_jar_green_lid" class="visual_only" size="0.0242 0.006" pos="0 0 0.0288" type="cylinder" material="brushed_brass"/>
+      <geom name="spice_jar_green_label" class="visual_only" size="0.0239 0.01156" type="cylinder" material="cream_label"/>
+    </body>
+    <body name="spice_jar_gold" pos="2.2 1.24 0.934">
+      <joint name="spice_jar_gold_free" type="free" armature="0" damping="0"/>
+      <geom name="spice_jar_gold_col" size="0.023 0.034" type="cylinder" friction="1.7 0.05" solref="0.004" density="680" material="mat_spice_jar_gold"/>
+      <geom name="spice_jar_gold_lid" class="visual_only" size="0.0242 0.006" pos="0 0 0.0288" type="cylinder" material="brushed_brass"/>
+      <geom name="spice_jar_gold_label" class="visual_only" size="0.0239 0.01156" type="cylinder" material="cream_label"/>
+    </body>
+  </worldbody>
+
+  <equality>
+    <joint joint1="j_finger_r" joint2="j_finger_l"/>
+  </equality>
+
+  <actuator>
+    <general name="act_base_x" joint="j_base_x" ctrlrange="-2.25 2.25" ctrllimited="true" forcelimited="true" forcerange="-220 220" input="pos" biastype="affine" gainprm="800" biasprm="0 -800 -330.483"/>
+    <general name="act_base_y" joint="j_base_y" ctrlrange="-1.18 0.76" ctrllimited="true" forcelimited="true" forcerange="-220 220" input="pos" biastype="affine" gainprm="800" biasprm="0 -800 -355.566"/>
+    <general name="act_base_yaw" joint="j_base_yaw" ctrlrange="-3.1416 3.1416" ctrllimited="true" forcelimited="true" forcerange="-90 90" input="pos" biastype="affine" gainprm="350" biasprm="0 -350 -32.683"/>
+    <general name="act_torso_z" joint="j_torso_z" ctrlrange="0 0.28" ctrllimited="true" forcelimited="true" forcerange="-240 240" input="pos" biastype="affine" gainprm="900" biasprm="0 -900 -236.152"/>
+    <general name="act_base" joint="j1_base" ctrlrange="-2.8 2.8" ctrllimited="true" forcelimited="true" forcerange="-56 56" input="pos" biastype="affine" gainprm="450" biasprm="0 -450 -10.9365"/>
+    <general name="act_shoulder" joint="j2_shoulder" ctrlrange="-1.9 1.9" ctrllimited="true" forcelimited="true" forcerange="-72 72" input="pos" biastype="affine" gainprm="560" biasprm="0 -560 -41.1513"/>
+    <general name="act_elbow" joint="j3_elbow" ctrlrange="-2.8 2.8" ctrllimited="true" forcelimited="true" forcerange="-56 56" input="pos" biastype="affine" gainprm="440" biasprm="0 -440 -15.176"/>
+    <general name="act_wrist_pitch" joint="j4_wrist_pitch" ctrlrange="-2.8 2.8" ctrllimited="true" forcelimited="true" forcerange="-34 34" input="pos" biastype="affine" gainprm="260" biasprm="0 -260 -4.79838"/>
+    <general name="act_wrist_roll" joint="j5_wrist_roll" ctrlrange="-3.14 3.14" ctrllimited="true" forcelimited="true" forcerange="-18 18" input="pos" biastype="affine" gainprm="150" biasprm="0 -150 -2.48697"/>
+    <general name="act_finger_l" joint="j_finger_l" ctrlrange="0.002 0.054" ctrllimited="true" forcelimited="true" forcerange="-28 28" input="pos" biastype="affine" gainprm="1400" biasprm="0 -1400 -15.5498"/>
+    <general name="act_finger_r" joint="j_finger_r" ctrlrange="0.002 0.054" ctrllimited="true" forcelimited="true" forcerange="-28 28" input="pos" biastype="affine" gainprm="1400" biasprm="0 -1400 -15.5498"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="-0.12 0.74 -1.5708 0 0.333945 0.289892 1.67897 1.17273 -1.23685 0.048 0.048 0.127792 0.100399 0.816 0.995061 0 0 -0.0992638 0.0248356 -0.0469511 0.816 0.980233 0 0 -0.197848 0.279912 0.0438897 0.813 0.985443 0 0 -0.170004 0.162323 0.26104 0.818 0.999332 0 0 0.0365366 -0.0174054 0.124758 0.816 0.978847 0 0 -0.204596 0.238139 -0.0242308 0.8275 1 0 0 0 -1.06 1.24 0.949 1 0 0 0 -0.56 1.23 0.928 1 0 0 0 -0.17 1.21 0.934 1 0 0 0 0.48 1.23 0.936 1 0 0 0 0.72 1.26 0.947 1 0 0 0 0.98 1.26 0.946 1 0 0 0 1.72 1.24 0.922 1 0 0 0 1.96 1.24 0.934 1 0 0 0 2.08 1.24 0.934 1 0 0 0 2.2 1.24 0.934 1 0 0 0" ctrl="-0.12 0.74 -1.5708 0 0.333945 0.289892 1.67897 1.17273 -1.23685 0.048 0.048"/>
+  </keyframe>
+</mujoco>
